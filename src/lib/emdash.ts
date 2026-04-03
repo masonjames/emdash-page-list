@@ -48,6 +48,13 @@ export interface EmdashMenu {
 	items: EmdashMenuItem[];
 }
 
+export interface EmdashCollectionInfo {
+	id: string;
+	slug: string;
+	label: string;
+	urlPattern?: string;
+}
+
 type DefinePluginInput = {
 	id: string;
 	version: string;
@@ -87,6 +94,7 @@ type EmdashRuntime = {
 		},
 	) => Promise<EmdashCollectionResult<T>>;
 	getMenu: (name: string) => Promise<EmdashMenu | null>;
+	getCollectionInfo: (slug: string) => Promise<EmdashCollectionInfo | null>;
 };
 
 const emdash = emdashModule as unknown as EmdashRuntime;
@@ -95,3 +103,4 @@ export const definePlugin = emdash.definePlugin;
 export const getPluginSettings = emdash.getPluginSettings;
 export const getEmDashCollection = emdash.getEmDashCollection;
 export const getMenu = emdash.getMenu;
+export const getCollectionInfo = emdash.getCollectionInfo;

@@ -5,6 +5,7 @@ import {
 	MAX_CHILD_DEPTH,
 	MAX_LIMIT,
 	PAGE_LIST_PLUGIN_ID,
+	UNLIMITED_ROOT_ITEMS,
 } from "./defaults.js";
 import { getPluginSettings } from "./emdash.js";
 import type {
@@ -112,13 +113,14 @@ export function resolvePageListConfig(
 	const className = asNonEmptyString(input.class);
 
 	if (sourceType === "menu") {
+		const menuLimit = clampNumber(asNumber(input.limit), 1, MAX_LIMIT) ?? UNLIMITED_ROOT_ITEMS;
 		const menuConfig: PageListResolvedMenuConfig = {
 			sourceType,
 			menuName: asNonEmptyString(input.menuName),
 			heading,
 			emptyState,
 			style,
-			limit,
+			limit: menuLimit,
 			class: className,
 			childDepthLimit: clampNumber(asNumber(input.childDepthLimit), 1, MAX_CHILD_DEPTH),
 		};

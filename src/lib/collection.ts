@@ -1,6 +1,6 @@
 import { getRequestContext } from "emdash/request-context";
 
-import { getEmDashCollection } from "./emdash.js";
+import { getCollectionInfo, getEmDashCollection } from "./emdash.js";
 import type { PageListRenderItem, PageListResolvedCollectionConfig } from "./types.js";
 
 const ID_PLACEHOLDER = /\{id\}/g;
@@ -109,6 +109,12 @@ export async function loadCollectionItems(
 		(requestContext?.preview || requestContext?.editMode) && config.includeDraftsInPreview,
 	);
 
+	const collectionInfo = await getCollectionInfo(config.collection);
+	const resolvedConfig =
+		collectionInfo?.urlPattern && !config.collectionUrlPattern
+			? { ...config, collectionUrlPattern: collectionInfo.urlPattern }
+			: config;
+
 	const { entries, error } = await getEmDashCollection(config.collection, {
 		status: shouldShowDrafts ? undefined : "published",
 		limit: config.limit,
@@ -123,6 +129,6 @@ export async function loadCollectionItems(
 	}
 
 	return entries
-		.map((entry: ContentEntryLike) => normalizeCollectionEntry(entry, config))
+		.map((entry: ContentEntryLike) => normalizeCollectionEntry(entry, resolvedConfig))
 		.filter((item: PageListRenderItem | null): item is PageListRenderItem => item !== null);
 }

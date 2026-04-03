@@ -1,6 +1,6 @@
 {
   "name": "@masonjames/emdash-page-list",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Collection-backed and menu-backed page lists for EmDash CMS",
   "type": "module",
   "main": "src/index.ts",

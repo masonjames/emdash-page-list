@@ -74,7 +74,7 @@ import { PageList } from "@masonjames/emdash-page-list/astro";
 
 ### Custom collection URL patterns
 
-Collection mode falls back to `/${collection}/${slug}` unless you pass a custom pattern:
+Collection mode uses the collection's EmDash `urlPattern` when one exists. You can still override it manually if you need a theme-specific pattern:
 
 ```astro
 <PageList

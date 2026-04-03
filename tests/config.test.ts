@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_PAGE_LIST_SETTINGS } from "../src/lib/defaults.js";
+import { DEFAULT_PAGE_LIST_SETTINGS, UNLIMITED_ROOT_ITEMS } from "../src/lib/defaults.js";
 import { normalizePageListSettings, resolvePageListConfig } from "../src/lib/config.js";
 
 describe("normalizePageListSettings", () => {
@@ -94,6 +94,24 @@ describe("resolvePageListConfig", () => {
 				sourceType: "menu",
 				menuName: "primary",
 				childDepthLimit: 10,
+			}),
+		);
+	});
+
+	it("does not apply collection defaults to menu truncation unless the block sets a limit", () => {
+		const config = resolvePageListConfig(
+			{
+				sourceType: "menu",
+				menuName: "primary",
+			},
+			{
+				defaultLimit: 3,
+			},
+		);
+
+		expect(config).toEqual(
+			expect.objectContaining({
+				limit: UNLIMITED_ROOT_ITEMS,
 			}),
 		);
 	});
