@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Expanded the EmDash peer dependency range so installs with EmDash 0.3.x do not warn.
+
 ## 0.1.3
 
 - Added package-level plugin identity metadata and explicit no-permission descriptor metadata for marketplace trust review.
