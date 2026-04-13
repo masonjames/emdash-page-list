@@ -1,4 +1,4 @@
-# `@masonjames/emdash-page-list`
+# `emdash-page-list`
 
 Collection-backed and menu-backed page lists for EmDash CMS.
 
@@ -15,7 +15,7 @@ This plugin gives editors a `pageList` Portable Text block and gives theme autho
 ## Install
 
 ```bash
-npm install @masonjames/emdash-page-list
+npm install emdash-page-list
 ```
 
 Then register it in `astro.config.mjs`:
@@ -23,7 +23,7 @@ Then register it in `astro.config.mjs`:
 ```js
 import { defineConfig } from "astro/config";
 import { emdash } from "emdash/astro";
-import { pageListPlugin } from "@masonjames/emdash-page-list";
+import { pageListPlugin } from "emdash-page-list";
 
 export default defineConfig({
 	integrations: [
@@ -60,7 +60,7 @@ Once the plugin is enabled, editors can insert a `Page List` block into any Port
 
 ```astro
 ---
-import { PageList } from "@masonjames/emdash-page-list/astro";
+import { PageList } from "emdash-page-list/astro";
 ---
 
 <PageList
@@ -99,6 +99,10 @@ The plugin ships settings for:
 - show date by default
 
 Per-block choices always override the plugin defaults.
+
+## Migration from the scoped package
+
+This package was previously published as `@masonjames/emdash-page-list`. Use `emdash-page-list` for new installs. No content or settings migration is expected because the EmDash plugin ID remains `page-list`.
 
 ## Notes on plugin format
 

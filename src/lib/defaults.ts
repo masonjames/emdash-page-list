@@ -6,10 +6,10 @@ import type {
 	PageListStyle,
 } from "./types.js";
 
-export const PACKAGE_NAME = "@masonjames/emdash-page-list";
+export const PACKAGE_NAME = "emdash-page-list";
 export const PAGE_LIST_PLUGIN_ID = "page-list";
 export const PAGE_LIST_BLOCK_TYPE = "pageList";
-export const PLUGIN_VERSION = "0.1.1";
+export const PLUGIN_VERSION = "0.1.2";
 
 export const DEFAULT_SOURCE_TYPE: PageListSourceType = "collection";
 export const DEFAULT_STYLE: PageListStyle = "bulleted";
