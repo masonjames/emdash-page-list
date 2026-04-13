@@ -8,6 +8,8 @@ export function pageListPlugin(): EmdashPluginDescriptor {
 		format: "native",
 		entrypoint: `${PACKAGE_NAME}/plugin`,
 		componentsEntry: `${PACKAGE_NAME}/astro`,
+		capabilities: [],
+		allowedHosts: [],
 	};
 }
 

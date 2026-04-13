@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import pageListPlugin, { pageListPlugin as namedPageListPlugin } from "../src/index.js";
@@ -21,8 +23,15 @@ describe("pageListPlugin descriptor", () => {
 
 	it("does not declare sandbox-only capabilities or storage", () => {
 		const descriptor = pageListPlugin();
-		expect(descriptor.capabilities).toBeUndefined();
+		expect(descriptor.capabilities).toEqual([]);
 		expect(descriptor.storage).toBeUndefined();
-		expect(descriptor.allowedHosts).toBeUndefined();
+		expect(descriptor.allowedHosts).toEqual([]);
+	});
+
+	it("keeps package plugin.id in sync", () => {
+		const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+			plugin?: { id?: string };
+		};
+		expect(pkg.plugin?.id).toBe(PAGE_LIST_PLUGIN_ID);
 	});
 });

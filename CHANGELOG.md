@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Added package-level plugin identity metadata and explicit no-permission descriptor metadata for marketplace trust review.
+
 ## 0.1.2
 
 - Renamed the npm package to `emdash-page-list` for unscoped installs.
